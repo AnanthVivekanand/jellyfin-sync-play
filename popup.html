@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jellyfin Sync</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Jellyfin Sync</h1>
+    <p id="context-line">Ready to sync.</p>
+  </header>
+
+  <section class="remote">
+    <div class="row room-row">
+      <label class="toggle">
+        <input type="checkbox" id="overlay-toggle" checked>
+        <span>Show status overlay</span>
+      </label>
+      <button id="leave-btn" class="secondary">Leave</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Host</div>
+      <div class="row">
+        <button id="host-btn">Start hosting</button>
+        <button id="apply-answer" class="secondary">Apply member code</button>
+      </div>
+      <textarea id="host-offer" placeholder="Room password (share with member)" readonly></textarea>
+      <textarea id="host-answer" placeholder="Paste member code here"></textarea>
+      <p class="room-meta">Click “Start hosting”, share the room password. After member joins, paste their code and apply.</p>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Member</div>
+      <button id="join-btn">Join with password</button>
+      <textarea id="member-offer" placeholder="Paste room password from host"></textarea>
+      <textarea id="member-answer" readonly placeholder="Give this code back to the host"></textarea>
+      <p class="room-meta">Paste the host password, click join, and send the code back to the host.</p>
+    </div>
+  </section>
+
+  <p class="hint">Both tabs must be on the same Jellyfin title. Host controls; member mirrors after exchanging the codes above.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

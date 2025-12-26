@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Jellyfin Sync Rooms",
+  "version": "0.2.0",
+  "description": "Keep Jellyfin playback in sync across devices with simple room codes (using the Web UI).",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*/web/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/web/*"
+      ],
+      "js": [
+        "contentScript.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "128": "icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jellyfin-sync@example.com"
+    }
+  }
+}
